@@ -13,10 +13,10 @@ export function ErrorBanner({ code, message }: ErrorBannerProps) {
   return (
     <div
       role="alert"
-      className="flex items-start gap-3 rounded-2xl border border-[var(--danger)]/30 bg-[var(--danger-soft)] p-4 text-sm text-[var(--danger)]"
+      className="animate-reveal flex items-start gap-3 rounded-[10px] border border-[var(--danger-border)] bg-[var(--danger-soft)] p-4 text-sm text-[var(--danger)]"
     >
-      <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
-      <span>{localized}</span>
+      <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+      <span className="leading-relaxed">{localized}</span>
     </div>
   );
 }

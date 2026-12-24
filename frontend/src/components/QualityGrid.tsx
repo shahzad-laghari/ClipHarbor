@@ -1,4 +1,4 @@
-import { Download, Film, Loader2, Music, Sparkles } from "lucide-react";
+import { Download, Loader2 } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Badge } from "@/components/ui/badge";
@@ -17,7 +17,7 @@ interface QualityGridProps {
 
 function qualityTitle(fmt: FormatOption): string {
   if (fmt.kind === "audio") {
-    return `${fmt.container.toUpperCase()}${fmt.abr_kbps ? ` • ${fmt.abr_kbps} kbps` : ""}`;
+    return `${fmt.container.toUpperCase()}${fmt.abr_kbps ? ` (${fmt.abr_kbps} kbps)` : ""}`;
   }
   const isVertical = Boolean(fmt.width && fmt.height && fmt.height > fmt.width);
   const tier = isVertical && fmt.width ? fmt.width : fmt.height;
@@ -43,32 +43,21 @@ export function QualityGrid({
 
   return (
     <div className="mt-6 border-t border-[var(--border)] pt-5">
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <h3 className="text-sm font-semibold text-[var(--fg)] sm:text-base">
-          {t("formats.title")}
-        </h3>
-
-        <div
-          role="tablist"
-          aria-label={t("formats.title")}
-          className="inline-flex rounded-xl border border-[var(--border)] bg-[var(--bg-subtle)] p-1"
-        >
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border)]">
+        <div role="tablist" aria-label={t("formats.title")} className="flex items-center gap-6">
           <button
             role="tab"
             type="button"
             aria-selected={tab === "video"}
             onClick={() => setTab("video")}
             className={cn(
-              "focus-ring inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all cursor-pointer",
+              "focus-ring -mb-px border-b-2 pb-3 text-sm transition-colors duration-150 cursor-pointer",
               tab === "video"
-                ? "bg-[var(--bg-elevated)] text-[var(--fg)] shadow-xs"
-                : "text-[var(--fg-muted)] hover:text-[var(--fg)]",
+                ? "border-[var(--primary)] font-semibold text-[var(--fg)]"
+                : "border-transparent font-medium text-[var(--fg-muted)] hover:text-[var(--fg)]",
             )}
           >
-            <Film className="h-3.5 w-3.5" />
-            <span>
-              {t("formats.videoTab")} ({videoFormats.length})
-            </span>
+            {t("formats.videoTab")} ({videoFormats.length})
           </button>
           <button
             role="tab"
@@ -76,117 +65,112 @@ export function QualityGrid({
             aria-selected={tab === "audio"}
             onClick={() => setTab("audio")}
             className={cn(
-              "focus-ring inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all cursor-pointer",
+              "focus-ring -mb-px border-b-2 pb-3 text-sm transition-colors duration-150 cursor-pointer",
               tab === "audio"
-                ? "bg-[var(--bg-elevated)] text-[var(--fg)] shadow-xs"
-                : "text-[var(--fg-muted)] hover:text-[var(--fg)]",
+                ? "border-[var(--primary)] font-semibold text-[var(--fg)]"
+                : "border-transparent font-medium text-[var(--fg-muted)] hover:text-[var(--fg)]",
             )}
           >
-            <Music className="h-3.5 w-3.5" />
-            <span>
-              {t("formats.audioTab")} ({audioFormats.length})
-            </span>
+            {t("formats.audioTab")} ({audioFormats.length})
           </button>
         </div>
+
+        <span className="pb-3 text-xs font-medium text-[var(--fg-muted)]">
+          {t("formats.title")}
+        </span>
       </div>
 
-      {/* Clean Quality Table (responsive stacked on narrow mobile) */}
-      <div className="overflow-hidden rounded-xl border border-[var(--border)]">
-        <div className="hidden grid-cols-12 items-center gap-3 border-b border-[var(--border)] bg-[var(--bg-subtle)] px-4 py-2.5 text-[11px] font-semibold uppercase tracking-wider text-[var(--fg-muted)] sm:grid">
-          <div className="col-span-4">{t("formats.colQuality")}</div>
-          <div className="col-span-3">{t("formats.colFormat")}</div>
-          <div className="col-span-2">{t("formats.colSize")}</div>
-          <div className="col-span-3 text-end">{t("formats.colAction")}</div>
-        </div>
+      <div className="overflow-x-auto">
+        <table className="w-full min-w-[300px] border-collapse text-start">
+          <thead>
+            <tr className="border-b border-[var(--border)] text-[11px] font-semibold uppercase tracking-wider text-[var(--fg-muted)]">
+              <th className="py-3 pe-3 text-start">{t("formats.colQuality")}</th>
+              <th className="hidden py-3 px-3 text-start sm:table-cell">{t("formats.colFormat")}</th>
+              <th className="py-3 px-3 text-start">{t("formats.colSize")}</th>
+              <th className="py-3 ps-3 text-end">{t("formats.colAction")}</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-[var(--border)]">
+            {visible.map((fmt) => {
+              const sizeText = formatBytes(fmt.filesize_bytes);
+              const active = selectedFormatId === fmt.id;
+              const startingThis = isStarting && active;
+              const codecText =
+                fmt.kind === "video"
+                  ? [fmt.vcodec, fmt.acodec, fmt.fps ? `${Math.round(fmt.fps)}fps` : null]
+                      .filter(Boolean)
+                      .join(" / ") || fmt.container.toUpperCase()
+                  : [fmt.acodec, fmt.abr_kbps ? `${fmt.abr_kbps} kbps` : null]
+                      .filter(Boolean)
+                      .join(" / ");
 
-        <ul className="divide-y divide-[var(--border)]">
-          {visible.map((fmt) => {
-            const sizeText = formatBytes(fmt.filesize_bytes);
-            const active = selectedFormatId === fmt.id;
-            const startingThis = isStarting && active;
-            const codecText =
-              fmt.kind === "video"
-                ? [fmt.vcodec, fmt.acodec, fmt.fps ? `${Math.round(fmt.fps)}fps` : null]
-                    .filter(Boolean)
-                    .join(" / ") || fmt.container.toUpperCase()
-                : [fmt.acodec, fmt.abr_kbps ? `${fmt.abr_kbps} kbps` : null]
-                    .filter(Boolean)
-                    .join(" / ");
-
-            return (
-              <li
-                key={fmt.id}
-                onClick={() => onSelectFormat(fmt.id)}
-                className={cn(
-                  "grid grid-cols-1 items-center gap-3 px-4 py-3 transition-colors sm:grid-cols-12",
-                  fmt.recommended
-                    ? "bg-[var(--accent-soft)]/55"
-                    : active
-                      ? "bg-[var(--bg-subtle)]/70"
-                      : "bg-[var(--bg-elevated)] hover:bg-[var(--bg-subtle)]/50",
-                )}
-              >
-                <div className="flex flex-wrap items-center gap-2 sm:col-span-4">
-                  <span dir="ltr" className="text-sm font-bold text-[var(--fg)]">
-                    {qualityTitle(fmt)}
-                  </span>
-                  <Badge tone="neutral">{fmt.container.toUpperCase()}</Badge>
-                  {fmt.recommended && (
-                    <Badge tone="accent">
-                      <Sparkles className="h-3 w-3" />
-                      <span>{t("formats.recommended")}</span>
-                    </Badge>
+              return (
+                <tr
+                  key={fmt.id}
+                  onClick={() => onSelectFormat(fmt.id)}
+                  className={cn(
+                    "transition-colors duration-150",
+                    fmt.recommended
+                      ? "bg-[var(--primary-soft)]/55"
+                      : "hover:bg-[var(--surface-subtle)]/65",
                   )}
-                </div>
-
-                <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--fg-secondary)] sm:col-span-3">
-                  <span dir="ltr">{codecText}</span>
-                  {fmt.needs_merge && (
-                    <span className="rounded bg-[var(--bg-muted)] px-1.5 py-0.5 text-[10px] font-medium text-[var(--fg-muted)]">
-                      {t("formats.mergeNote")}
-                    </span>
-                  )}
-                  {!fmt.needs_merge && fmt.needs_reencode && (
-                    <span className="rounded bg-[var(--bg-muted)] px-1.5 py-0.5 text-[10px] font-medium text-[var(--fg-muted)]">
-                      {t("formats.convertNote")}
-                    </span>
-                  )}
-                </div>
-
-                <div dir="ltr" className="text-xs font-semibold tabular-nums text-[var(--fg)] sm:col-span-2 sm:text-sm">
-                  {sizeText
-                    ? `${fmt.filesize_estimated ? `~${sizeText}` : sizeText}`
-                    : t("formats.sizeUnavailable")}
-                </div>
-
-                <div className="sm:col-span-3 sm:text-end">
-                  <Button
-                    type="button"
-                    variant={fmt.recommended ? "primary" : "secondary"}
-                    size="sm"
-                    disabled={isStarting}
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      onSelectFormat(fmt.id);
-                      onDownloadFormat(fmt.id);
-                    }}
-                    className={cn(
-                      "w-full sm:w-auto",
-                      fmt.recommended && "brand-gradient border-0 text-white",
+                >
+                  <td className="py-3.5 pe-3 align-middle">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span dir="ltr" className="text-sm font-semibold text-[var(--fg)]">
+                        {qualityTitle(fmt)}
+                      </span>
+                      <Badge tone="neutral">{fmt.container.toUpperCase()}</Badge>
+                      {fmt.recommended && <Badge tone="accent">{t("formats.recommended")}</Badge>}
+                    </div>
+                    <p dir="ltr" className="mt-1 text-xs text-[var(--fg-muted)] sm:hidden">
+                      {codecText}
+                    </p>
+                  </td>
+                  <td className="hidden py-3.5 px-3 align-middle text-xs text-[var(--fg-muted)] sm:table-cell">
+                    <span dir="ltr">{codecText}</span>
+                    {fmt.needs_merge && (
+                      <span className="ms-2 text-[11px]">{t("formats.mergeNote")}</span>
                     )}
+                    {!fmt.needs_merge && fmt.needs_reencode && (
+                      <span className="ms-2 text-[11px]">{t("formats.convertNote")}</span>
+                    )}
+                  </td>
+                  <td
+                    dir="ltr"
+                    className="py-3.5 px-3 align-middle text-sm font-medium tabular-nums text-[var(--fg)]"
                   >
-                    {startingThis ? (
-                      <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                    ) : (
-                      <Download className="h-3.5 w-3.5" />
-                    )}
-                    <span>{startingThis ? t("formats.starting") : t("formats.downloadRow")}</span>
-                  </Button>
-                </div>
-              </li>
-            );
-          })}
-        </ul>
+                    {sizeText
+                      ? `${fmt.filesize_estimated ? `~${sizeText}` : sizeText}`
+                      : t("formats.sizeUnavailable")}
+                  </td>
+                  <td className="py-3.5 ps-3 text-end align-middle">
+                    <Button
+                      type="button"
+                      variant={fmt.recommended ? "primary" : "secondary"}
+                      size="sm"
+                      disabled={isStarting}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onSelectFormat(fmt.id);
+                        onDownloadFormat(fmt.id);
+                      }}
+                    >
+                      {startingThis ? (
+                        <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
+                      ) : (
+                        <Download className="h-3.5 w-3.5" aria-hidden="true" />
+                      )}
+                      <span>
+                        {startingThis ? t("formats.starting") : t("formats.downloadRow")}
+                      </span>
+                    </Button>
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
       </div>
     </div>
   );

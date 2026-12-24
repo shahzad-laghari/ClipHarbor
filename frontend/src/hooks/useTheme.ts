@@ -8,10 +8,7 @@ function getInitialTheme(): Theme {
     const saved = window.localStorage.getItem(THEME_KEY);
     if (saved === "light" || saved === "dark") return saved;
   } catch {
-    // Ignore
-  }
-  if (typeof window !== "undefined" && window.matchMedia?.("(prefers-color-scheme: dark)").matches) {
-    return "dark";
+    // Ignore storage errors
   }
   return "light";
 }

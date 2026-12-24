@@ -35,7 +35,7 @@
   "platforms": {
     "supported": "Supported platforms",
     "sectionTitle": "Supported platforms",
-    "sectionSubtitle": "One clean local interface with a dedicated adapter for each platform. Public, permitted videos only.",
+    "sectionSubtitle": "Public videos you own or have permission to save.",
     "items": {
       "youtube": { "name": "YouTube", "desc": "Videos and Shorts, with MP4 and audio options." },
       "tiktok": { "name": "TikTok", "desc": "Public videos with sound." },

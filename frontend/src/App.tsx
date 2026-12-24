@@ -40,7 +40,7 @@ export function App() {
   }, []);
 
   return (
-    <div className="hero-backdrop flex min-h-screen w-full flex-col">
+    <div className="flex min-h-screen w-full flex-col bg-[var(--bg)] text-[var(--fg)]">
       <Header
         route={route}
         onNavigate={setRoute}
@@ -50,7 +50,7 @@ export function App() {
         onToggleLanguage={toggleLanguage}
       />
 
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-10 sm:px-6 sm:py-14">
+      <main className="mx-auto w-full max-w-[1120px] flex-1 px-4 pt-10 pb-8 sm:px-6 sm:pt-14">
         {route === "home" && (
           <HomePage
             activePlatformHint={activePlatformHint}
@@ -60,9 +60,9 @@ export function App() {
         )}
         <Suspense
           fallback={
-            <div className="mx-auto max-w-3xl space-y-3 py-8">
-              <div className="skeleton h-8 w-56 rounded-xl" />
-              <div className="skeleton h-28 w-full rounded-2xl" />
+            <div className="max-w-3xl space-y-4 py-6">
+              <div className="skeleton-block h-9 w-56 rounded-[8px]" />
+              <div className="skeleton-block h-32 w-full rounded-[10px]" />
             </div>
           }
         >

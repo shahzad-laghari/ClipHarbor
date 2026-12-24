@@ -1,11 +1,4 @@
-import {
-  AlertCircle,
-  CheckCircle2,
-  Download,
-  Loader2,
-  RotateCcw,
-  XCircle,
-} from "lucide-react";
+import { AlertCircle, CheckCircle2, Download, Loader2, RotateCcw, XCircle } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -43,30 +36,39 @@ export function JobProgress({
           ? "warning"
           : "accent";
 
+  const barColor =
+    job.status === "ready"
+      ? "var(--success)"
+      : job.status === "failed" || job.status === "expired"
+        ? "var(--danger)"
+        : "var(--primary)";
+
   return (
     <section
       aria-live="polite"
-      className="surface-elevated animate-fade-up rounded-2xl p-4 sm:p-6"
+      className="editorial-card animate-reveal p-4 sm:p-6"
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0 flex-1">
-          <div className="flex flex-wrap items-center gap-2">
-            <h3 className="text-base font-bold text-[var(--fg)]">{t("job.title")}</h3>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <h3 className="font-display text-lg font-semibold text-[var(--fg)]">
+              {t("job.title")}
+            </h3>
             <Badge tone={tone}>
-              {isActive && <Loader2 className="h-3 w-3 animate-spin" />}
-              {job.status === "ready" && <CheckCircle2 className="h-3 w-3" />}
+              {isActive && <Loader2 className="h-3 w-3 animate-spin" aria-hidden="true" />}
+              {job.status === "ready" && <CheckCircle2 className="h-3 w-3" aria-hidden="true" />}
               {(job.status === "failed" || job.status === "expired") && (
-                <AlertCircle className="h-3 w-3" />
+                <AlertCircle className="h-3 w-3" aria-hidden="true" />
               )}
               <span>{statusLabel}</span>
             </Badge>
           </div>
-          <p className="mt-1 truncate text-xs text-[var(--fg-muted)] sm:text-sm">
+          <p className="mt-1 truncate text-sm text-[var(--fg-muted)]">
             {job.title || job.url} — <span dir="ltr">{job.format_label}</span>
           </p>
         </div>
 
-        <span dir="ltr" className="text-2xl font-extrabold tabular-nums text-[var(--fg)]">
+        <span dir="ltr" className="font-display text-2xl font-semibold tabular-nums text-[var(--fg)]">
           {Math.round(percent)}%
         </span>
       </div>
@@ -77,19 +79,11 @@ export function JobProgress({
         aria-valuemin={0}
         aria-valuemax={100}
         aria-label={t("job.title")}
-        className="mt-3.5 h-3 w-full overflow-hidden rounded-full bg-[var(--bg-muted)]"
+        className="mt-4 h-2 w-full overflow-hidden rounded-full bg-[var(--surface-subtle)]"
       >
         <div
-          className="h-full rounded-full transition-all duration-300"
-          style={{
-            width: `${percent}%`,
-            background:
-              job.status === "ready"
-                ? "var(--success)"
-                : job.status === "failed" || job.status === "expired"
-                  ? "var(--danger)"
-                  : "linear-gradient(90deg, var(--accent) 0%, var(--accent-2) 100%)",
-          }}
+          className="h-full rounded-full transition-[width] duration-200 ease-out"
+          style={{ width: `${percent}%`, backgroundColor: barColor }}
         />
       </div>
 
@@ -97,10 +91,16 @@ export function JobProgress({
         {isActive && (
           <>
             <span>
-              {t("job.speed")}: <strong dir="ltr" className="text-[var(--fg)]">{formatSpeed(job.speed_bps)}</strong>
+              {t("job.speed")}:{" "}
+              <strong dir="ltr" className="font-semibold text-[var(--fg)]">
+                {formatSpeed(job.speed_bps)}
+              </strong>
             </span>
             <span>
-              {t("job.eta")}: <strong dir="ltr" className="text-[var(--fg)]">{formatEta(job.eta_seconds)}</strong>
+              {t("job.eta")}:{" "}
+              <strong dir="ltr" className="font-semibold text-[var(--fg)]">
+                {formatEta(job.eta_seconds)}
+              </strong>
             </span>
             {job.downloaded_bytes > 0 && (
               <span dir="ltr" className="tabular-nums">
@@ -114,13 +114,16 @@ export function JobProgress({
         {job.status === "ready" && (
           <>
             {job.file_size_bytes != null && (
-              <strong dir="ltr" className="text-[var(--fg)]">
+              <strong dir="ltr" className="font-semibold text-[var(--fg)]">
                 {formatBytes(job.file_size_bytes)}
               </strong>
             )}
             {job.timing.total_ms > 0 && (
               <span>
-                {t("job.elapsed")}: <strong dir="ltr" className="text-[var(--fg)]">{formatElapsed(job.timing.total_ms)}</strong>
+                {t("job.elapsed")}:{" "}
+                <strong dir="ltr" className="font-semibold text-[var(--fg)]">
+                  {formatElapsed(job.timing.total_ms)}
+                </strong>
               </span>
             )}
             <span>{t("job.expiresNote")}</span>
@@ -145,7 +148,7 @@ export function JobProgress({
             onClick={onCancel}
             disabled={isCancelling}
           >
-            <XCircle className="h-4 w-4" />
+            <XCircle className="h-4 w-4" aria-hidden="true" />
             <span>{t("job.cancel")}</span>
           </Button>
         )}
@@ -154,9 +157,9 @@ export function JobProgress({
           <a
             href={job.download_url}
             download={job.filename || undefined}
-            className="focus-ring inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-[var(--success)] px-5 text-sm font-semibold text-white shadow-sm hover:opacity-95"
+            className="focus-ring inline-flex h-10 items-center justify-center gap-2 rounded-[8px] bg-[var(--success)] px-5 text-sm font-semibold text-white transition-opacity hover:opacity-95 dark:text-[#0d1f17]"
           >
-            <Download className="h-4 w-4" />
+            <Download className="h-4 w-4" aria-hidden="true" />
             <span>{t("job.saveFile")}</span>
           </a>
         )}
@@ -164,7 +167,7 @@ export function JobProgress({
         {(job.status === "failed" || job.status === "cancelled" || job.status === "expired") &&
           canRetry && (
             <Button type="button" variant="secondary" size="md" onClick={onRetry}>
-              <RotateCcw className="h-4 w-4" />
+              <RotateCcw className="h-4 w-4" aria-hidden="true" />
               <span>{t("job.retry")}</span>
             </Button>
           )}

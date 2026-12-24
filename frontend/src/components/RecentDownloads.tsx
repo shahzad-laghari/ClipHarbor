@@ -22,12 +22,14 @@ export function RecentDownloads({
   const { t } = useTranslation();
 
   return (
-    <section className="surface-card rounded-2xl p-4 shadow-sm sm:p-5">
-      <div className="mb-3 flex items-center justify-between gap-2">
-        <h3 className="text-base font-semibold">{t("recent.title")}</h3>
+    <section className="editorial-card p-4 sm:p-6">
+      <div className="mb-4 flex items-center justify-between gap-2">
+        <h3 className="font-display text-lg font-semibold text-[var(--fg)]">
+          {t("recent.title")}
+        </h3>
         {items.length > 0 && (
           <Button type="button" variant="ghost" size="sm" onClick={onClearAll}>
-            <Trash2 className="h-3.5 w-3.5" />
+            <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
             <span>{t("recent.clearAll")}</span>
           </Button>
         )}
@@ -40,12 +42,14 @@ export function RecentDownloads({
           {items.map((item) => (
             <li
               key={item.id}
-              className="flex flex-col gap-2 py-3 first:pt-0 last:pb-0 sm:flex-row sm:items-center sm:justify-between"
+              className="flex flex-col gap-2 py-3.5 first:pt-0 last:pb-0 sm:flex-row sm:items-center sm:justify-between"
             >
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-2">
                   <Badge tone="neutral">{PLATFORM_LABELS[item.platform]}</Badge>
-                  <span className="truncate text-sm font-medium">{item.title}</span>
+                  <span className="truncate text-sm font-medium text-[var(--fg)]">
+                    {item.title}
+                  </span>
                 </div>
                 <p dir="ltr" className="mt-1 text-xs text-[var(--fg-muted)]">
                   {item.formatLabel}
@@ -59,7 +63,7 @@ export function RecentDownloads({
                   size="sm"
                   onClick={() => onReuseUrl(item.url)}
                 >
-                  <ArrowUpRight className="h-3.5 w-3.5" />
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>{t("recent.openSource")}</span>
                 </Button>
                 <Button
@@ -69,7 +73,7 @@ export function RecentDownloads({
                   aria-label={t("recent.remove")}
                   onClick={() => onRemove(item.id)}
                 >
-                  <X className="h-4 w-4" />
+                  <X className="h-4 w-4" aria-hidden="true" />
                 </Button>
               </div>
             </li>

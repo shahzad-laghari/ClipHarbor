@@ -13,16 +13,22 @@ export function HowToUsePage({ onBackHome }: InfoPageProps) {
   }[];
 
   return (
-    <article className="mx-auto max-w-3xl space-y-6">
-      <h1 className="text-2xl font-bold sm:text-3xl">{t("pages.howToUse.title")}</h1>
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        {steps.map((step) => (
-          <div key={step.title} className="surface-card rounded-2xl p-5">
-            <h2 className="text-base font-semibold">{step.title}</h2>
-            <p className="mt-2 text-sm text-[var(--fg-muted)]">{step.body}</p>
-          </div>
-        ))}
+    <article className="max-w-3xl space-y-8">
+      <div className="border-b border-[var(--border)] pb-6">
+        <h1 className="font-display text-3xl font-semibold tracking-tight text-[var(--fg)] sm:text-4xl">
+          {t("pages.howToUse.title")}
+        </h1>
       </div>
+      <ol className="divide-y divide-[var(--border)] border-b border-[var(--border)]">
+        {steps.map((step) => (
+          <li key={step.title} className="py-6">
+            <h2 className="font-display text-lg font-semibold text-[var(--fg)]">{step.title}</h2>
+            <p className="mt-2 max-w-[60ch] text-sm leading-relaxed text-[var(--fg-muted)] sm:text-base">
+              {step.body}
+            </p>
+          </li>
+        ))}
+      </ol>
       <Button type="button" variant="secondary" onClick={onBackHome}>
         {t("controls.backHome")}
       </Button>

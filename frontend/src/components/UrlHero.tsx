@@ -1,19 +1,10 @@
-import {
-  AlertCircle,
-  CheckCircle2,
-  ClipboardPaste,
-  Download,
-  Loader2,
-  ShieldCheck,
-  X,
-} from "lucide-react";
+import { AlertCircle, CheckCircle2, ClipboardPaste, Loader2, X } from "lucide-react";
 import { useState, type RefObject } from "react";
 import { useTranslation } from "react-i18next";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { detectPlatform, PLATFORM_LABELS, type Platform } from "@/lib/platform";
 import { cn } from "@/lib/utils";
-import { PlatformIcon } from "./PlatformIcon";
 
 interface UrlHeroProps {
   url: string;
@@ -68,26 +59,24 @@ export function UrlHero({
   };
 
   return (
-    <section id="hero" className="mx-auto w-full max-w-3xl text-center">
-      <div className="mb-4 inline-flex max-w-full items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--bg-elevated)] px-3 py-1 text-[11px] font-medium text-[var(--fg-secondary)] shadow-xs sm:text-xs">
-        <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-[var(--accent)]" />
-        <span className="truncate">{t("hero.eyebrow")}</span>
+    <section id="hero" className="w-full">
+      <div className="max-w-3xl text-start">
+        <p className="text-xs font-medium tracking-wide text-[var(--fg-muted)]">
+          {t("hero.eyebrow")}
+        </p>
+
+        <h1 className="font-display mt-4 text-[2.25rem] font-semibold leading-[1.08] tracking-[-0.025em] text-[var(--fg)] sm:text-[3.25rem] lg:text-[3.75rem]">
+          {t("hero.titleLine1")} {t("hero.titleAccent")}
+        </h1>
+
+        <p className="mt-4 max-w-[58ch] text-base leading-relaxed text-[var(--fg-muted)] sm:text-[1.0625rem]">
+          {t("hero.subtitle")}
+        </p>
       </div>
-
-      <h1 className="text-3xl font-extrabold tracking-tight text-[var(--fg)] sm:text-5xl sm:leading-[1.1]">
-        {t("hero.titleLine1")}{" "}
-        <span className="brand-text-gradient block sm:inline">
-          {t("hero.titleAccent")}
-        </span>
-      </h1>
-
-      <p className="mx-auto mt-3.5 max-w-2xl text-sm leading-relaxed text-[var(--fg-muted)] sm:mt-4 sm:text-base">
-        {t("hero.subtitle")}
-      </p>
 
       <form
         onSubmit={handleFormSubmit}
-        className="input-shell mt-6 w-full rounded-2xl p-2 sm:mt-8 sm:p-2.5"
+        className="input-bar mt-8 w-full max-w-4xl p-2"
         noValidate
       >
         <label htmlFor="video-url-input" className="sr-only">
@@ -95,11 +84,6 @@ export function UrlHero({
         </label>
         <div className="flex w-full min-w-0 flex-col gap-2 sm:flex-row sm:items-center">
           <div className="relative flex min-w-0 flex-1 items-center">
-            {detected && (
-              <span className="ps-2.5 shrink-0" aria-hidden="true">
-                <PlatformIcon platform={detected} className="h-5 w-5" />
-              </span>
-            )}
             <input
               ref={inputRef}
               id="video-url-input"
@@ -113,7 +97,7 @@ export function UrlHero({
               placeholder={placeholder}
               autoComplete="off"
               spellCheck={false}
-              className="focus-ring h-12 w-full min-w-0 rounded-xl bg-transparent px-3 text-sm text-[var(--fg)] placeholder:text-[var(--fg-muted)]/75 sm:text-base"
+              className="focus-ring h-12 w-full min-w-0 rounded-[8px] bg-transparent px-3.5 text-base text-[var(--fg)] placeholder:text-[var(--fg-muted)]"
             />
             {url && (
               <Button
@@ -126,9 +110,9 @@ export function UrlHero({
                   onUrlChange("");
                   inputRef.current?.focus();
                 }}
-                className="me-0.5 h-8 w-8 shrink-0"
+                className="me-1 h-8 w-8 shrink-0"
               >
-                <X className="h-4 w-4" />
+                <X className="h-4 w-4" aria-hidden="true" />
               </Button>
             )}
           </div>
@@ -139,10 +123,10 @@ export function UrlHero({
               variant="secondary"
               size="lg"
               onClick={handlePaste}
-              className="h-11 w-full px-3 text-sm sm:h-12 sm:w-auto sm:px-4"
+              className="h-12 w-full px-4 sm:w-auto"
             >
-              <ClipboardPaste className="h-4 w-4 shrink-0" />
-              <span className="truncate">{t("hero.paste")}</span>
+              <ClipboardPaste className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>{t("hero.paste")}</span>
             </Button>
 
             <Button
@@ -150,57 +134,54 @@ export function UrlHero({
               variant="primary"
               size="lg"
               disabled={!url.trim() || isLoading}
-              className="brand-gradient h-11 w-full border-0 px-3 text-sm font-semibold text-white shadow-sm hover:opacity-95 sm:h-12 sm:w-auto sm:px-6"
+              className="h-12 w-full px-6 sm:w-auto"
             >
-              {isLoading ? (
-                <Loader2 className="h-4 w-4 shrink-0 animate-spin" />
-              ) : (
-                <Download className="h-4 w-4 shrink-0" />
-              )}
-              <span className="truncate">{isLoading ? t("hero.fetching") : t("hero.fetch")}</span>
+              {isLoading && <Loader2 className="h-4 w-4 shrink-0 animate-spin" aria-hidden="true" />}
+              <span>{isLoading ? t("hero.fetching") : t("hero.fetch")}</span>
             </Button>
           </div>
         </div>
       </form>
 
-      <div className="mt-4 flex flex-wrap items-center justify-center gap-2 text-xs">
+      <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs">
         {detected ? (
-          <Badge tone="success" className="px-3 py-1">
-            <CheckCircle2 className="h-3.5 w-3.5" />
+          <Badge tone="success">
+            <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
             <span>
               {t("hero.detected")}: {PLATFORM_LABELS[detected]}
             </span>
           </Badge>
         ) : showUnsupported ? (
-          <Badge tone="warning" className="px-3 py-1">
-            <AlertCircle className="h-3.5 w-3.5" />
+          <Badge tone="warning">
+            <AlertCircle className="h-3.5 w-3.5" aria-hidden="true" />
             <span>{t("hero.unsupportedHint")}</span>
           </Badge>
         ) : (
-          SUPPORTED.map((p) => {
-            const active = activePlatformHint === p;
-            return (
-              <button
-                key={p}
-                type="button"
-                onClick={() => onSelectPlatformHint(p)}
-                className={cn(
-                  "focus-ring inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition-all cursor-pointer",
-                  active
-                    ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]"
-                    : "border-[var(--border)] bg-[var(--bg-elevated)] text-[var(--fg-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--fg)]",
-                )}
-              >
-                <PlatformIcon platform={p} className="h-3.5 w-3.5" />
-                <span>{PLATFORM_LABELS[p]}</span>
-              </button>
-            );
-          })
+          <div className="flex flex-col items-start gap-1.5 text-[var(--fg-muted)] sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-3">
+            <span>{t("platforms.supported")}:</span>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+              {SUPPORTED.map((p) => (
+                <button
+                  key={p}
+                  type="button"
+                  onClick={() => onSelectPlatformHint(p)}
+                  className={cn(
+                    "focus-ring rounded px-0.5 py-0.5 text-xs transition-colors duration-150 cursor-pointer",
+                    activePlatformHint === p
+                      ? "font-semibold text-[var(--primary)] underline underline-offset-4"
+                      : "font-medium text-[var(--fg)] underline-offset-4 hover:text-[var(--primary)] hover:underline",
+                  )}
+                >
+                  {PLATFORM_LABELS[p]}
+                </button>
+              ))}
+            </div>
+          </div>
         )}
       </div>
 
       {pasteError && (
-        <p role="alert" className="mt-2.5 text-xs text-[var(--warning)]">
+        <p role="alert" className="mt-3 text-xs font-medium text-[var(--warning)]">
           {pasteError}
         </p>
       )}

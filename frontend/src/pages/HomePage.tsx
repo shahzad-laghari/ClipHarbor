@@ -99,9 +99,9 @@ export function HomePage({
       {healthQuery.isError && (
         <div
           role="status"
-          className="mx-auto flex max-w-3xl items-start gap-2.5 rounded-2xl border border-[var(--warning)]/30 bg-[var(--warning-soft)] p-3.5 text-xs text-[var(--warning)] sm:text-sm"
+          className="flex max-w-4xl items-start gap-2.5 rounded-[10px] border border-[var(--warning-border)] bg-[var(--warning-soft)] p-3.5 text-sm text-[var(--warning)]"
         >
-          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
+          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
           <span>{t("health.backendOffline")}</span>
         </div>
       )}
@@ -109,9 +109,9 @@ export function HomePage({
       {health && !health.ffmpeg_available && (
         <div
           role="status"
-          className="mx-auto flex max-w-3xl items-start gap-2.5 rounded-2xl border border-[var(--warning)]/30 bg-[var(--warning-soft)] p-3.5 text-xs text-[var(--warning)] sm:text-sm"
+          className="flex max-w-4xl items-start gap-2.5 rounded-[10px] border border-[var(--warning-border)] bg-[var(--warning-soft)] p-3.5 text-sm text-[var(--warning)]"
         >
-          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
+          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
           <span>{t("health.ffmpegMissing")}</span>
         </div>
       )}
@@ -119,21 +119,21 @@ export function HomePage({
       {health && !health.deno_available && (
         <div
           role="status"
-          className="mx-auto flex max-w-3xl items-start gap-2.5 rounded-2xl border border-[var(--warning)]/30 bg-[var(--warning-soft)] p-3.5 text-xs text-[var(--warning)] sm:text-sm"
+          className="flex max-w-4xl items-start gap-2.5 rounded-[10px] border border-[var(--warning-border)] bg-[var(--warning-soft)] p-3.5 text-sm text-[var(--warning)]"
         >
-          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
+          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
           <span>{t("health.denoMissing")}</span>
         </div>
       )}
 
       {videoInfo.error && (
-        <div className="mx-auto max-w-4xl">
+        <div className="max-w-4xl">
           <ErrorBanner code={videoInfo.error.code} message={videoInfo.error.message} />
         </div>
       )}
 
       {downloadJob.startError && (
-        <div className="mx-auto max-w-4xl">
+        <div className="max-w-4xl">
           <ErrorBanner
             code={downloadJob.startError.code}
             message={downloadJob.startError.message}
@@ -142,13 +142,13 @@ export function HomePage({
       )}
 
       {videoInfo.isPending && (
-        <div className="mx-auto max-w-4xl">
+        <div className="max-w-4xl pt-2">
           <ResultSkeleton />
         </div>
       )}
 
       {!videoInfo.isPending && videoInfo.data && (
-        <section className="surface-elevated animate-fade-up mx-auto max-w-4xl rounded-2xl p-4 sm:p-6">
+        <section className="editorial-card animate-reveal max-w-4xl p-4 sm:p-6">
           <VideoPreview info={videoInfo.data} />
           <QualityGrid
             formats={videoInfo.data.formats}
@@ -161,7 +161,7 @@ export function HomePage({
       )}
 
       {downloadJob.job && (
-        <div className="mx-auto max-w-4xl">
+        <div className="max-w-4xl">
           <JobProgress
             job={downloadJob.job}
             isCancelling={downloadJob.isCancelling}
@@ -173,7 +173,7 @@ export function HomePage({
       )}
 
       {recent.items.length > 0 && (
-        <div className="mx-auto max-w-4xl">
+        <div className="max-w-4xl pt-2">
           <RecentDownloads
             items={recent.items}
             onReuseUrl={handleReuseUrl}
