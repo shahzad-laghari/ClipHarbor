@@ -13,7 +13,7 @@ export function Footer({ onNavigate, onSelectPlatform }: FooterProps) {
   const { t } = useTranslation();
 
   return (
-    <footer className="mt-20 bg-[var(--footer-bg)] text-[var(--footer-fg)]">
+    <footer className="border-t-[3px] border-[var(--footer-top-border)] bg-[var(--footer-bg)] text-[var(--footer-fg)]">
       <div className="mx-auto grid w-full max-w-[1120px] grid-cols-1 gap-10 px-4 py-12 sm:grid-cols-12 sm:px-6 sm:py-14">
         <div className="space-y-3 sm:col-span-5">
           <div className="flex items-center gap-2.5">

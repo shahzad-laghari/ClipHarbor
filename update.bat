@@ -11,7 +11,7 @@ if not exist "backend\.venv\Scripts\pip.exe" (
 )
 
 echo Updating yt-dlp and yt-dlp-ejs inside backend\.venv ...
-"backend\.venv\Scripts\pip.exe" install --upgrade "yt-dlp[default,curl-cffi]"
+"backend\.venv\Scripts\pip.exe" install --upgrade "yt-dlp[default]"
 if errorlevel 1 (
   echo [ERROR] Failed to update yt-dlp.
   pause

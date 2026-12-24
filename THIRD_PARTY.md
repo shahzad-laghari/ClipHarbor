@@ -36,6 +36,18 @@ ClipHarbor uses the following open-source libraries and tools as dependencies. N
 | `FFmpeg` / `ffprobe` | https://github.com/FFmpeg/FFmpeg (gyan.dev build) | `8.0.1-essentials_build` | GPL-3.0 / LGPL-2.1+ | HD audio/video merging, MP3/M4A extraction, stream verification |
 | `Deno` (required for YouTube EJS) | https://github.com/denoland/deno | Pending user approval (`>= 2.3.0`) | MIT | Sandboxed JS runtime for yt-dlp YouTube extraction |
 
+## Visual Media Assets
+| Asset | Source | Author | License | Local Files |
+| --- | --- | --- | --- | --- |
+| Hero harbor photo at dusk ("Assorted Boats on Body of Water during Sunset") | https://www.pexels.com/photo/assorted-boats-on-body-of-water-during-sunset-237289/ (CDN: `images.pexels.com/photos/237289/pexels-photo-237289.jpeg`) | Community contributor listed on Pexels photo page #237289 (automated HTML fetch returned HTTP 403) | Pexels License (free for personal & commercial use, no attribution required, no watermark) | `frontend/public/images/hero-harbor-1600.webp` (`1600×984`, `109 KB`), `frontend/public/images/hero-harbor-960.webp` (`960×590`, `50.6 KB`) |
+
+## Local Fonts (Bundled via npm)
+| Font | Package | License |
+| --- | --- | --- |
+| `Fraunces` | `@fontsource/fraunces` | SIL OFL 1.1 |
+| `Inter` | `@fontsource/inter` | SIL OFL 1.1 |
+| `Noto Sans Arabic` | `@fontsource/noto-sans-arabic` | SIL OFL 1.1 |
+
 ## Design Inspiration Only (Zero Code Copied)
 - `alexta69/metube` (AGPL-3.0) — queue progress workflow ideas only
 - `imputnet/cobalt` (AGPL-3.0) — clean minimalist single-input UX ideas only

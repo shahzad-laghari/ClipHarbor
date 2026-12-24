@@ -133,6 +133,9 @@ class YtDlpService:
             "retries": 3,
             "fragment_retries": 3,
             "concurrent_fragment_downloads": settings.concurrent_fragments,
+            # Chunked Range downloads mitigate single-connection CDN throttling (e.g. YouTube/FB)
+            "http_chunk_size": 4 * 1024 * 1024,
+            "buffersize": 1024 * 1024,
             "max_filesize": settings.max_file_size_bytes,
             "restrictfilenames": False,
             "windowsfilenames": True,

@@ -57,7 +57,7 @@ class Settings:
     metadata_cache_ttl_seconds: int = int(os.getenv("CLIPHARBOR_CACHE_TTL_SECONDS", "120"))
     metadata_cache_max_entries: int = int(os.getenv("CLIPHARBOR_CACHE_MAX_ENTRIES", "100"))
     concurrent_fragments: int = max(
-        1, min(8, int(os.getenv("CLIPHARBOR_CONCURRENT_FRAGMENTS", "4")))
+        1, min(8, int(os.getenv("CLIPHARBOR_CONCURRENT_FRAGMENTS", "8")))
     )
 
     # Rate limits (requests per 60s window per client IP)

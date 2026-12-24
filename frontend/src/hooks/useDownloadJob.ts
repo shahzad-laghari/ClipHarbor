@@ -35,7 +35,7 @@ export function useDownloadJob(options?: UseDownloadJobOptions) {
     enabled: Boolean(jobId),
     refetchInterval: (query) => {
       const status = query.state.data?.status;
-      if (!status || ACTIVE_STATUSES.has(status)) return 500;
+      if (!status || ACTIVE_STATUSES.has(status)) return 1000;
       return false;
     },
   });

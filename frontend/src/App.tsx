@@ -50,7 +50,7 @@ export function App() {
         onToggleLanguage={toggleLanguage}
       />
 
-      <main className="mx-auto w-full max-w-[1120px] flex-1 px-4 pt-10 pb-8 sm:px-6 sm:pt-14">
+      <main className="w-full flex-1">
         {route === "home" && (
           <HomePage
             activePlatformHint={activePlatformHint}
@@ -58,19 +58,23 @@ export function App() {
             onSelectPlatform={handleSelectPlatform}
           />
         )}
-        <Suspense
-          fallback={
-            <div className="max-w-3xl space-y-4 py-6">
-              <div className="skeleton-block h-9 w-56 rounded-[8px]" />
-              <div className="skeleton-block h-32 w-full rounded-[10px]" />
-            </div>
-          }
-        >
-          {route === "how-to-use" && <HowToUsePage onBackHome={() => setRoute("home")} />}
-          {route === "faq" && <FaqPage onBackHome={() => setRoute("home")} />}
-          {route === "terms" && <TermsPage onBackHome={() => setRoute("home")} />}
-          {route === "privacy" && <PrivacyPage onBackHome={() => setRoute("home")} />}
-        </Suspense>
+        {route !== "home" && (
+          <div className="mx-auto w-full max-w-[1120px] px-4 py-10 sm:px-6 sm:py-14">
+            <Suspense
+              fallback={
+                <div className="max-w-3xl space-y-4 py-6">
+                  <div className="skeleton-block h-9 w-56 rounded-[8px]" />
+                  <div className="skeleton-block h-32 w-full rounded-[10px]" />
+                </div>
+              }
+            >
+              {route === "how-to-use" && <HowToUsePage onBackHome={() => setRoute("home")} />}
+              {route === "faq" && <FaqPage onBackHome={() => setRoute("home")} />}
+              {route === "terms" && <TermsPage onBackHome={() => setRoute("home")} />}
+              {route === "privacy" && <PrivacyPage onBackHome={() => setRoute("home")} />}
+            </Suspense>
+          </div>
+        )}
       </main>
 
       <Footer onNavigate={setRoute} onSelectPlatform={handleSelectPlatform} />

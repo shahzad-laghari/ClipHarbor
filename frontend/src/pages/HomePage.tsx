@@ -83,9 +83,18 @@ export function HomePage({
   };
 
   const health = healthQuery.data;
+  const hasWorkspacePanel =
+    healthQuery.isError ||
+    Boolean(health && (!health.ffmpeg_available || !health.deno_available)) ||
+    Boolean(videoInfo.error) ||
+    Boolean(downloadJob.startError) ||
+    videoInfo.isPending ||
+    Boolean(videoInfo.data) ||
+    Boolean(downloadJob.job) ||
+    recent.items.length > 0;
 
   return (
-    <div className="space-y-6">
+    <div className="w-full">
       <UrlHero
         url={url}
         activePlatformHint={activePlatformHint}
@@ -96,90 +105,94 @@ export function HomePage({
         isLoading={videoInfo.isPending}
       />
 
-      {healthQuery.isError && (
-        <div
-          role="status"
-          className="flex max-w-4xl items-start gap-2.5 rounded-[10px] border border-[var(--warning-border)] bg-[var(--warning-soft)] p-3.5 text-sm text-[var(--warning)]"
-        >
-          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-          <span>{t("health.backendOffline")}</span>
-        </div>
-      )}
+      {hasWorkspacePanel && (
+        <div className="mx-auto w-full max-w-[1120px] space-y-6 px-4 py-10 sm:px-6">
+          {healthQuery.isError && (
+            <div
+              role="status"
+              className="flex max-w-4xl items-start gap-2.5 rounded-[10px] border border-[var(--warning-border)] bg-[var(--warning-soft)] p-3.5 text-sm text-[var(--warning)]"
+            >
+              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>{t("health.backendOffline")}</span>
+            </div>
+          )}
 
-      {health && !health.ffmpeg_available && (
-        <div
-          role="status"
-          className="flex max-w-4xl items-start gap-2.5 rounded-[10px] border border-[var(--warning-border)] bg-[var(--warning-soft)] p-3.5 text-sm text-[var(--warning)]"
-        >
-          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-          <span>{t("health.ffmpegMissing")}</span>
-        </div>
-      )}
+          {health && !health.ffmpeg_available && (
+            <div
+              role="status"
+              className="flex max-w-4xl items-start gap-2.5 rounded-[10px] border border-[var(--warning-border)] bg-[var(--warning-soft)] p-3.5 text-sm text-[var(--warning)]"
+            >
+              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>{t("health.ffmpegMissing")}</span>
+            </div>
+          )}
 
-      {health && !health.deno_available && (
-        <div
-          role="status"
-          className="flex max-w-4xl items-start gap-2.5 rounded-[10px] border border-[var(--warning-border)] bg-[var(--warning-soft)] p-3.5 text-sm text-[var(--warning)]"
-        >
-          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-          <span>{t("health.denoMissing")}</span>
-        </div>
-      )}
+          {health && !health.deno_available && (
+            <div
+              role="status"
+              className="flex max-w-4xl items-start gap-2.5 rounded-[10px] border border-[var(--warning-border)] bg-[var(--warning-soft)] p-3.5 text-sm text-[var(--warning)]"
+            >
+              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>{t("health.denoMissing")}</span>
+            </div>
+          )}
 
-      {videoInfo.error && (
-        <div className="max-w-4xl">
-          <ErrorBanner code={videoInfo.error.code} message={videoInfo.error.message} />
-        </div>
-      )}
+          {videoInfo.error && (
+            <div className="max-w-4xl">
+              <ErrorBanner code={videoInfo.error.code} message={videoInfo.error.message} />
+            </div>
+          )}
 
-      {downloadJob.startError && (
-        <div className="max-w-4xl">
-          <ErrorBanner
-            code={downloadJob.startError.code}
-            message={downloadJob.startError.message}
-          />
-        </div>
-      )}
+          {downloadJob.startError && (
+            <div className="max-w-4xl">
+              <ErrorBanner
+                code={downloadJob.startError.code}
+                message={downloadJob.startError.message}
+              />
+            </div>
+          )}
 
-      {videoInfo.isPending && (
-        <div className="max-w-4xl pt-2">
-          <ResultSkeleton />
-        </div>
-      )}
+          {videoInfo.isPending && (
+            <div className="max-w-4xl">
+              <ResultSkeleton />
+            </div>
+          )}
 
-      {!videoInfo.isPending && videoInfo.data && (
-        <section className="editorial-card animate-reveal max-w-4xl p-4 sm:p-6">
-          <VideoPreview info={videoInfo.data} />
-          <QualityGrid
-            formats={videoInfo.data.formats}
-            selectedFormatId={selectedFormatId}
-            onSelectFormat={setSelectedFormatId}
-            onDownloadFormat={handleDownloadFormat}
-            isStarting={downloadJob.isStarting}
-          />
-        </section>
-      )}
+          {!videoInfo.isPending && videoInfo.data && (
+            <section className="editorial-card animate-reveal max-w-4xl p-4 sm:p-6">
+              <VideoPreview info={videoInfo.data} />
+              <QualityGrid
+                formats={videoInfo.data.formats}
+                selectedFormatId={selectedFormatId}
+                onSelectFormat={setSelectedFormatId}
+                onDownloadFormat={handleDownloadFormat}
+                isStarting={downloadJob.isStarting}
+              />
+            </section>
+          )}
 
-      {downloadJob.job && (
-        <div className="max-w-4xl">
-          <JobProgress
-            job={downloadJob.job}
-            isCancelling={downloadJob.isCancelling}
-            canRetry={downloadJob.canRetry}
-            onCancel={downloadJob.cancel}
-            onRetry={downloadJob.retry}
-          />
-        </div>
-      )}
+          {downloadJob.job && (
+            <div className="max-w-4xl">
+              <JobProgress
+                job={downloadJob.job}
+                isCancelling={downloadJob.isCancelling}
+                canRetry={downloadJob.canRetry}
+                onCancel={downloadJob.cancel}
+                onRetry={downloadJob.retry}
+              />
+            </div>
+          )}
 
-      {recent.items.length > 0 && (
-        <div className="max-w-4xl pt-2">
-          <RecentDownloads
-            items={recent.items}
-            onReuseUrl={handleReuseUrl}
-            onRemove={recent.remove}
-            onClearAll={recent.clear}
-          />
+          {recent.items.length > 0 && (
+            <div className="max-w-4xl">
+              <RecentDownloads
+                items={recent.items}
+                onReuseUrl={handleReuseUrl}
+                onRemove={recent.remove}
+                onClearAll={recent.clear}
+              />
+            </div>
+          )}
         </div>
       )}
 
